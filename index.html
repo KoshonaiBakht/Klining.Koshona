@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Кошона Клининг в г. Душанбе — Заявка на уборку</title>
+  <style>
+    :root {
+      --primary: #0f766e; 
+      --primary-light: #14b8a6; 
+      --bg: #f4f8f8; 
+      --card: #ffffff;
+      --text: #1e293b; 
+      --muted: #64748b; 
+      --border: #d5e3e1;
+    }
+
+    /* Жесткая блокировка темной темы браузера */
+    html {
+      color-scheme: light !important;
+      background-color: var(--bg) !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg) !important;
+      color: var(--text) !important;
+      padding-bottom: 40px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* УВЕЛИЧЕННЫЙ ЛОГОТИП */
+    .logo-box {
+      width: 90px;
+      height: 90px;
+      background: #ffffff !important;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 4px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.2;
+      color: #fff !important;
+    }
+
+    .brand-title p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      opacity: 0.9;
+      color: #fff !important;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Блокировка темной темы для карточек */
+    .card {
+      background-color: var(--card) !important;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--primary) !important;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header h2 span.tj-title {
+      font-size: 13px;
+      color: var(--muted) !important;
+      font-weight: normal;
+      margin-top: 2px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 400px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .form-group { margin-bottom: 12px; }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+    }
+    
+    .lbl-ru {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b !important; /* Принудительно темный текст */
+    }
+
+    .lbl-tj {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted) !important;
+      margin-top: 2px;
+    }
+
+    /* Блокировка темной темы для полей ввода */
+    input[type="text"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background-color: #ffffff !important; /* Белый фон */
+      color: #1e293b !important; /* Темный текст */
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 75px;
+    }
+
+    .phone-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .phone-code {
+      width: 108px !important;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-success {
+      background: #1e824c;
+      color: #fff;
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(30, 130, 76, 0.25);
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .btn-success span.tj-btn {
+      font-size: 13px;
+      font-weight: normal;
+      opacity: 0.9;
+    }
+
+    .btn-outline {
+      background-color: #ffffff !important;
+      border: 1px solid var(--border);
+      color: var(--text) !important;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #222;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      z-index: 1200;
+      opacity: 0;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 400px) {
+      .checkbox-grid { grid-template-columns: 1fr; }
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background-color: #ffffff !important;
+      cursor: pointer;
+    }
+
+    .checkbox-item input {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-item .cb-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cb-ru {
+      font-size: 13px;
+      font-weight: 500;
+      color: #1e293b !important;
+    }
+
+    .cb-tj {
+      font-size: 11px;
+      color: var(--muted) !important;
+    }
+
+    .consent-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 0 4px;
+    }
+
+    .consent-block input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      cursor: pointer;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .consent-block label {
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--muted) !important;
+      line-height: 1.4;
+      margin: 0;
+      cursor: pointer;
+    }
+    
+    .consent-block .consent-tj {
+      display: block;
+      margin-top: 4px;
+      color: #888 !important;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="brand">
+      <!-- Убедитесь, что файл называется logo.jpg или logo.png и лежит рядом с HTML -->
+      <div class="logo-box">
+        <img src="logo.jpg" alt="Кошона Клининг" onerror="this.src='https://via.placeholder.com/90?text=Logo'">
+      </div>
+      <div class="brand-title">
+        <h1>Кошона Клининг<br>в г. Душанбе</h1>
+        <p>Заявка на уборку | Дархост</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <form id="orderForm" onsubmit="return false;">
+
+      <div class="card">
+        <div class="card-header">
+          <h2>1. Параметры уборки <span class="tj-title">Параметрҳои тозакунӣ</span></h2>
+          <button type="button" class="btn btn-outline" onclick="resetOrderForm()">Сбросить / Аз нав</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>
+              <span class="lbl-ru">Тип уборки *</span>
+              <span class="lbl-tj">Намуди тозакунӣ *</span>
+            </label>
+            <select id="cleaningType" required>
+              <option value="">Выберите / Интихоб кунед</option>
+              <option value="Поддерживающая (регулярная)">Поддерживающая (регулярная) / Доимӣ</option>
+              <option value="Генеральная">Генеральная / Умумӣ</option>
+              <option value="После ремонта">После ремонта / Баъди таъмир</option>
+              <option value="Перед заселением / после выезда">Перед заселением / Баъди баромадан</option>
+              <option value="Только мытьё окон">Только мытьё окон / Танҳо тирезаҳо</option>
+              <option value="Другое">Другое / Дигар</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <span class="lbl-ru">Количество комнат *</span>
+              <span class="lbl-tj">Миқдори ҳуҷраҳо *</span>
+            </label>
+            <select id="rooms" required>
+              <option value="">Выберите / Интихоб кунед</option>
+              <option value="1">1 комната / 1 ҳуҷра</option>
+              <option value="2">2 комнаты / 2 ҳуҷра</option>
+              <option value="3">3 комнаты / 3 ҳуҷра</option>
+              <option value="4">4 комнаты / 4 ҳуҷра</option>
+              <option value="5+">5 и более / 5 ва бештар</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>
+              <span class="lbl-ru">Площадь, м² *</span>
+              <span class="lbl-tj">Майдон, м² *</span>
+            </label>
+            <input type="number" id="area" min="10" max="1000" placeholder="Например: 65" required />
+          </div>
+
+          <div class="form-group">
+            <label>
+              <span class="lbl-ru">Есть ли животные? *</span>
+              <span class="lbl-tj">Оё ҳайвоноти хонагӣ доред? *</span>
+            </label>
+            <select id="pets" required>
+              <option value="Нет">Нет / Не</option>
+              <option value="Да, кошка">Да, кошка / Ҳа, гурба</option>
+              <option value="Да, собака">Да, собака / Ҳа, саг</option>
+              <option value="Да, другие">Да, другие / Ҳа, дигар</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>
+              <span class="lbl-ru">Дата уборки *</span>
+              <span class="lbl-tj">Санаи тозакунӣ *</span>
+            </label>
+            <input type="date" id="cleaningDate" required />
+          </div>
+
+          <div class="form-group">
+            <label>
+              <span class="lbl-ru">Желаемое время *</span>
+              <span class="lbl-tj">Вақти дилхоҳ *</span>
+            </label>
+            <input type="time" id="cleaningTime" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <span class="lbl-ru">Адрес *</span>
+            <span class="lbl-tj">Суроға *</span>
+          </label>
+          <input type="text" id="address" placeholder="г. Душанбе, район, улица, дом, квартира" required />
+        </div>
+
+        <div class="form-group">
+          <label>
+            <span class="lbl-ru">Дополнительные услуги</span>
+            <span class="lbl-tj">Хизматҳои иловагӣ</span>
+          </label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item">
+              <input type="checkbox" name="extraService" value="Мытьё окон" />
+              <div class="cb-text">
+                <span class="cb-ru">Мытьё окон</span>
+                <span class="cb-tj">Шустани тирезаҳо</span>
+              </div>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="extraService" value="Химчистка мебели" />
+              <div class="cb-text">
+                <span class="cb-ru">Химчистка мебели</span>
+                <span class="cb-tj">Тозакунии мебел</span>
+              </div>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="extraService" value="Мытьё люстры" />
+              <div class="cb-text">
+                <span class="cb-ru">Мытьё люстры</span>
+                <span class="cb-tj">Шустани люстра</span>
+              </div>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="extraService" value="Балкон / лоджия" />
+              <div class="cb-text">
+                <span class="cb-ru">Балкон / лоджия</span>
+                <span class="cb-tj">Балкон / лоджия</span>
+              </div>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="extraService" value="Холодильник / плита" />
+              <div class="cb-text">
+                <span class="cb-ru">Холодильник / плита</span>
+                <span class="cb-tj">Яхдон / плита</span>
+              </div>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="extraService" value="Другое" />
+              <div class="cb-text">
+                <span class="cb-ru">Другое</span>
+                <span class="cb-tj">Дигар</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <span class="lbl-ru">Комментарий</span>
+            <span class="lbl-tj">Шарҳ</span>
+          </label>
+          <textarea id="comment" placeholder="Например: нужно вымыть балкон, убрать пыль после ремонта..."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>2. Контакты <span class="tj-title">Тамосҳо</span></h2>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <span class="lbl-ru">Ваше имя *</span>
+            <span class="lbl-tj">Номи шумо *</span>
+          </label>
+          <input type="text" id="clientName" placeholder="Например: Мадина" required />
+        </div>
+
+        <div class="form-group">
+          <label>
+            <span class="lbl-ru">Телефон *</span>
+            <span class="lbl-tj">Телефон *</span>
+          </label>
+          <div class="phone-row">
+            <select id="phoneCode" class="phone-code">
+              <option value="+992">🇹🇯 +992</option>
+            </select>
+            <input
+              type="tel"
+              inputmode="numeric"
+              id="phone"
+              class="phone-format"
+              placeholder="918 61 61 61"
+              maxlength="12"
+              oninput="this.value = this.value.replace(/[^0-9\s]/g, '')"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>
+              <span class="lbl-ru">WhatsApp</span>
+              <span class="lbl-tj">WhatsApp</span>
+            </label>
+            <div class="phone-row">
+              <select id="whatsappCode" class="phone-code">
+                <option value="+992">🇹🇯 +992</option>
+              </select>
+              <input
+                type="tel"
+                inputmode="numeric"
+                id="whatsapp"
+                class="phone-format"
+                placeholder="918 61 61 61"
+                maxlength="12"
+                oninput="this.value = this.value.replace(/[^0-9\s]/g, '')"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <span class="lbl-ru">Telegram</span>
+              <span class="lbl-tj">Telegram</span>
+            </label>
+            <div class="phone-row">
+              <select id="telegramCode" class="phone-code">
+                <option value="+992">🇹🇯 +992</option>
+              </select>
+              <input
+                type="tel"
+                inputmode="numeric"
+                id="telegram"
+                class="phone-format"
+                placeholder="918 61 61 61"
+                maxlength="12"
+                oninput="this.value = this.value.replace(/[^0-9\s]/g, '')"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <span class="lbl-ru">Предпочтительный способ связи *</span>
+            <span class="lbl-tj">Роҳи афзалиятноки тамос *</span>
+          </label>
+          <select id="contactMethod" required>
+            <option value="Телефон">Телефон / Телефон</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Telegram">Telegram</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="consent-block">
+        <input type="checkbox" id="consent" required />
+        <label for="consent">
+          Я согласен на обработку персональных данных и передачу заявки исполнителю для связи по заказу. *
+          <span class="consent-tj">Ман ба коркарди маълумоти шахсӣ ва фиристодани дархост ба иҷрокунанда барои тамос розӣ ҳастам. *</span>
+        </label>
+      </div>
+
+      <button type="button" class="btn btn-success" onclick="sendOrderToEmail()">
+        📨 Отправить заявку
+        <span class="tj-btn">Фиристодани дархост</span>
+      </button>
+    </form>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const CLIENT_EMAIL = "koshona.cleaning@gmail.com";
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    function formatTajikPhone(value) {
+      let digits = value.replace(/\D/g, '');
+      if (digits.startsWith('992') && digits.length > 9) digits = digits.slice(3);
+      digits = digits.slice(0, 9);
+
+      const parts = [];
+      if (digits.length > 0) parts.push(digits.slice(0, 3));
+      if (digits.length > 3) parts.push(digits.slice(3, 5));
+      if (digits.length > 5) parts.push(digits.slice(5, 7));
+      if (digits.length > 7) parts.push(digits.slice(7, 9));
+
+      return parts.join(' ');
+    }
+
+    document.querySelectorAll('.phone-format').forEach(input => {
+      input.addEventListener('input', function () {
+        this.value = formatTajikPhone(this.value);
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('cleaningDate');
+      if (dateInput) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        dateInput.min = `${yyyy}-${mm}-${dd}`;
+      }
+    });
+
+    function resetOrderForm() {
+      document.getElementById('orderForm').reset();
+    }
+
+    function getSelectedServices() {
+      const checked = document.querySelectorAll('input[name="extraService"]:checked');
+      const values = Array.from(checked).map(item => item.value);
+      return values.length ? values.join(', ') : 'Не выбрано';
+    }
+
+    function sendOrderToEmail() {
+      const cleaningType = document.getElementById('cleaningType').value;
+      const rooms = document.getElementById('rooms').value;
+      const area = document.getElementById('area').value.trim();
+      const pets = document.getElementById('pets').value;
+      const cleaningDate = document.getElementById('cleaningDate').value;
+      const cleaningTime = document.getElementById('cleaningTime').value;
+      const address = document.getElementById('address').value.trim();
+      const extraServices = getSelectedServices();
+      const comment = document.getElementById('comment').value.trim();
+
+      const clientName = document.getElementById('clientName').value.trim();
+      const phoneRaw = document.getElementById('phone').value.trim();
+      const whatsappRaw = document.getElementById('whatsapp').value.trim();
+      const telegramRaw = document.getElementById('telegram').value.trim();
+      const contactMethod = document.getElementById('contactMethod').value;
+      const consent = document.getElementById('consent');
+
+      if (!cleaningType) return alert('Выберите тип уборки! / Намуди тозакуниро интихоб кунед!');
+      if (!rooms) return alert('Выберите количество комнат! / Миқдори ҳуҷраҳоро интихоб кунед!');
+      if (!area) return alert('Укажите площадь квартиры! / Майдони хонаро нависед!');
+      if (!cleaningDate) return alert('Выберите дату уборки! / Санаи тозакуниро интихоб кунед!');
+      if (!cleaningTime) return alert('Выберите желаемое время! / Вақти дилхоҳро интихоб кунед!');
+      if (!address) return alert('Укажите адрес! / Суроғаро нависед!');
+      if (!clientName) return alert('Укажите ваше имя! / Номи худро нависед!');
+      if (!phoneRaw) return alert('Укажите номер телефона! / Рақами телефонро нависед!');
+      if (!consent.checked) return alert('Подтвердите согласие на обработку данных! / Розигиро тасдиқ кунед!');
+
+      const today = new Date();
+      const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+      if (cleaningDate < todayStr) return alert('Дата уборки не может быть в прошлом! / Санаи тозакунӣ гузашта буда наметавонад!');
+
+      const phone = document.getElementById('phoneCode').value + ' ' + phoneRaw;
+      const whatsapp = whatsappRaw
+        ? document.getElementById('whatsappCode').value + ' ' + whatsappRaw
+        : '';
+      const telegram = telegramRaw
+        ? document.getElementById('telegramCode').value + ' ' + telegramRaw
+        : '';
+
+      let message = `🔔 НОВАЯ ЗАЯВКА НА УБОРКУ (Кошона Клининг в г. Душанбе)\n\n`;
+      message += `🧹 Тип уборки: ${cleaningType}\n`;
+      message += `🏠 Комнат: ${rooms}\n`;
+      message += `📐 Площадь: ${area} м²\n`;
+      message += `🐾 Животные: ${pets}\n`;
+      message += `📅 Дата: ${cleaningDate}\n`;
+      message += `⏰ Время: ${cleaningTime}\n`;
+      message += `📍 Адрес: ${address}\n`;
+      message += `➕ Доп. услуги: ${extraServices}\n`;
+      message += `💬 Комментарий: ${comment || '—'}\n\n`;
+
+      message += `👤 КОНТАКТЫ:\n`;
+      message += `Имя: ${clientName}\n`;
+      message += `Телефон: ${phone}\n`;
+      if (whatsapp) message += `WhatsApp: ${whatsapp}\n`;
+      if (telegram) message += `Telegram: ${telegram}\n`;
+      message += `Способ связи: ${contactMethod}\n\n`;
+
+      message += `✅ Согласие на обработку данных: ДА\n`;
+      message += `---\nОтправлено с формы Кошона Клининг в г. Душанбе.`;
+
+      let email = CLIENT_EMAIL;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('to')) email = params.get('to');
+
+      const subject = `Заявка на уборку — Кошона Клининг (${clientName}) — ${cleaningDate}`;
+      const encodedSubject = encodeURIComponent(subject);
+      const encodedBody = encodeURIComponent(message);
+
+      // 1. Сначала пробуем открыть почтовое приложение через mailto:
+      const mailtoLink = `mailto:${encodeURIComponent(email)}?subject=${encodedSubject}&body=${encodedBody}`;
+
+      showToast('📧 Открываем почтовое приложение...');
+
+      setTimeout(() => {
+        window.location.href = mailtoLink;
+
+        // 2. Через 2 секунды проверяем, осталась ли страница открытой.
+        // Если осталась — значит почтовое приложение не открылось, показываем веб-версию Gmail.
+        setTimeout(() => {
+          if (!document.hidden) {
+            const gmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodedSubject}&body=${encodedBody}`;
+            showToast('📧 Открываем Gmail в браузере...');
+            window.open(gmailLink, '_blank');
+          }
+        }, 2000);
+      }, 500);
+    }
+  </script>
+</body>
+</html>
